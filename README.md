@@ -44,3 +44,7 @@ Ringkasan Capaian Progress 2 (Branch main):
 - Fondasi Materi UTS (Ekspresi & Operator, Seleksi Kondisi, Tipe Data & Variabel, Komentar) & Menu Utama berjalan.
 - Draft laporan di docs/ diperbarui: BAB I (1.3–1.5 menu utama), BAB II, 3.1 baris fondasi UTS, dan Screenshot 1.
 
+## Progress 3 (30 Nov 2026)
+- Fitur Create: tambah pesanan dengan ID unik, disimpan ke array `daftarPesanan` via `push`.
+- Validasi input: tidak kosong, angka valid (bukan NaN), tidak negatif, ID tidak duplikat.
+- Kelayakan tamu: umur minimal 17, wajib KTP, stok kamar tersedia.
