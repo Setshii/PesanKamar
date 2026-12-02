@@ -53,3 +53,14 @@ export const daftarPesanan: PesananHotel[] = [
   { id: 4, nama: 'Dewi Lestari', noHp: '081234567804', umur: 19, punyaKtp: true, jenisKamar: 'standar', jumlahMalam: 1, metodeBayar: 'E-Wallet / QRIS', status: 'Menunggu', totalAwal: 500000, totalBayar: 500000 },
   { id: 5, nama: 'Andi Wijaya', noHp: '081234567805', umur: 27, punyaKtp: true, jenisKamar: 'deluxe', jumlahMalam: 2, metodeBayar: 'Transfer Bank', status: 'Menunggu', totalAwal: 1600000, totalBayar: 1600000 },
 ];
+// Menghitung omzet: jumlah totalBayar dari semua pesanan berstatus Lunas
+export function hitungOmzet(daftar: PesananHotel[]): number {
+  let omzet = 0; // penampung total pemasukan
+  // Perulangan forEach: periksa setiap pesanan pada array
+  daftar.forEach((p) => {
+    if (p.status === 'Lunas') {
+      omzet += p.totalBayar; // compound: tambahkan bila sudah lunas
+    }
+  });
+  return omzet;
+}
