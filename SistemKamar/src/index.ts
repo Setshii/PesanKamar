@@ -1,4 +1,4 @@
-import { tanya, tutupInput, cetakGaris, tambahPesanan } from './fitur';
+import { tanya, tutupInput, cetakGaris, tambahPesanan, lihatSemuaPesanan } from './fitur';
 
 // Menampilkan daftar pilihan menu utama
 function tampilkanMenu(): void {
@@ -29,8 +29,8 @@ async function menuUtama(): Promise<void> {
       case '1':
         await tambahPesanan();
         break;
-      case '2':
-        belumTersedia('Lihat semua pesanan');
+     case '2':
+        await lihatSemuaPesanan();
         break;
       case '3':
         belumTersedia('Ubah status pesanan');
