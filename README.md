@@ -1,4 +1,5 @@
 
+
 # Aplikasi Console "Pesan Kamar" — UAS Pemrograman Dasar
 
 - **Kelas / Kelompok:** T1D / Kelompok-5
@@ -9,10 +10,18 @@
 # UAS PEMROGRAMAN DASAR
 # SISTEM PEMESANAN KAMAR HOTEL
 
+=======
+# UAS PEMROGRAMAN DASAR
+# SISTEM PEMESANAN KAMAR HOTEL
+
+
 - **Kelas / Kelompok:** T1D / Kelompok-5
   
 - **Judul / Tema:** PesanKamar
 - **Link Repo Public:** https://github.com/Setshii/PesanKamar.git
+
+
+
 
 
 
@@ -50,6 +59,7 @@ Ringkasan Capaian Progress 1:
 
 
  === PENGUMPULAN PROGRESS 2 — UAS PEMROGRAMAN DASAR ===
+
 Kelas / Kelompok   : T1D / Kelompok-[05]
 Link Repo Public   : https://github.com/Setshii/PesanKamar.git
 Link Pull Request  : https://github.com/Setshii/PesanKamar/pulls
@@ -63,4 +73,6 @@ Ringkasan Capaian Progress 2 (Branch main):
 ## Progress 3 (30 Nov 2026)
 - Fitur Create: tambah pesanan dengan ID unik, disimpan ke array `daftarPesanan` via `push`.
 - Validasi input: tidak kosong, angka valid (bukan NaN), tidak negatif, ID tidak duplikat.
+
 - Kelayakan tamu: umur minimal 17, wajib KTP, stok kamar tersedia.
+=======
