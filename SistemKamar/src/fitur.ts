@@ -1,6 +1,6 @@
 import * as readline from 'readline';
 import type { PesananHotel, JenisKamar } from './data';
-import { daftarPesanan, dataStok, HARGA_KAMAR } from './data';
+import { daftarPesanan, dataStok, HARGA_KAMAR, hitungOmzet } from './data';
 import { cekKelayakanTamu, hitungTotalBayar, tentukanMetodeBayar, formatLamaMenginap } from './transaksi';
 
 // Membuat interface untuk membaca input dari terminal
@@ -155,39 +155,33 @@ export function cariPesananById(daftar: PesananHotel[], id: number): PesananHote
   return hasil;
 }
 
-// Fitur READ: menampilkan seluruh pesanan (for...of) + detail berdasarkan ID (.find)
-export async function lihatSemuaPesanan(): Promise<void> {
+// Memformat angka menjadi teks rupiah, contoh: 1500000 -> Rp1.500.000
+function formatRupiah(nilai: number): string {
+  return 'Rp' + nilai.toLocaleString('id-ID'); // pemisah ribuan gaya Indonesia
+}
+
+// Fitur READ (1): menampilkan seluruh pesanan dalam format rapi
+export function lihatSemuaPesanan(): void {
   console.log('\n--- Daftar Semua Pesanan ---');
 
+  // Kasus tepi: data kosong -> tampilkan pesan khusus lalu berhenti
   if (daftarPesanan.length === 0) {
     console.log('Belum ada data pesanan.');
     return;
   }
 
+  cetakGaris(74, '-');
+  console.log('ID | Nama               | Kamar    | Malam    | Total Bayar  | Status');
+  cetakGaris(74, '-');
+
+  // Perulangan for...of: ambil tiap pesanan satu per satu dari array
   for (const p of daftarPesanan) {
     console.log(
-      `ID ${p.id} | ${p.nama} | Kamar: ${p.jenisKamar} (${formatLamaMenginap(p.jumlahMalam)}) | Total: Rp${p.totalBayar} | Status: ${p.status}`
+      `${String(p.id).padEnd(2)} | ${p.nama.padEnd(18)} | ${p.jenisKamar.padEnd(8)} | ${(p.jumlahMalam + ' mlm').padEnd(8)} | ${formatRupiah(p.totalBayar).padEnd(12)} | ${p.status}`
     );
   }
-  console.log(`Total pesanan tercatat: ${daftarPesanan.length}`);
 
-  const lihatDetail = await bacaYaTidak('\nLihat detail pesanan berdasarkan ID?');
-  if (lihatDetail) {
-    const idCari = await bacaAngka('Masukkan ID pesanan: ');
-    const detail = cariPesananById(daftarPesanan, idCari);
-    if (detail) {
-      cetakGaris(42, '-');
-      console.log(`Detail Pesanan ID : ${detail.id}`);
-      console.log(`Nama Pengunjung   : ${detail.nama}`);
-      console.log(`No HP             : ${detail.noHp}`);
-      console.log(`Umur              : ${detail.umur} tahun`);
-      console.log(`Jenis Kamar       : ${detail.jenisKamar}`);
-      console.log(`Lama Menginap     : ${formatLamaMenginap(detail.jumlahMalam)}`);
-      console.log(`Metode Pembayaran : ${detail.metodeBayar}`);
-      console.log(`Total Awal        : Rp${detail.totalAwal}`);
-      console.log(`Total Bayar       : Rp${detail.totalBayar}`);
-      console.log(`Status Pesanan    : ${detail.status}`);
-      cetakGaris(42, '-');
-    }
-  }
+  cetakGaris(74, '-');
+  console.log(`Total data : ${daftarPesanan.length} pesanan`);
+  console.log(`Omzet (Lunas): ${formatRupiah(hitungOmzet(daftarPesanan))}`);
 }
