@@ -1,4 +1,4 @@
-import { tanya, tutupInput, cetakGaris, tambahPesanan, lihatSemuaPesanan } from './fitur';
+import { tanya, tutupInput, cetakGaris, tambahPesanan, lihatSemuaPesanan, lihatDetailPesanan } from './fitur';
 
 // Menampilkan daftar pilihan menu utama
 function tampilkanMenu(): void {
@@ -18,6 +18,22 @@ function tampilkanMenu(): void {
 function belumTersedia(fitur: string): void {
   console.log(`\nFitur ${fitur} belum tersedia (dikerjakan pada progress berikutnya).`);
 }
+// Submenu Read: pilih lihat semua atau detail berdasarkan ID
+async function menuLihat(): Promise<void> {
+  console.log('\n1) Lihat semua pesanan');
+  console.log('2) Lihat detail pesanan berdasarkan ID');
+  const pilihan = (await tanya('Pilih: ')).trim();
+  switch (pilihan) {
+    case '1':
+      lihatSemuaPesanan();
+      break;
+    case '2':
+      await lihatDetailPesanan();
+      break;
+    default:
+      console.log('\nPilihan tidak valid.');
+  }
+}
 
 // Menu utama berulang sampai pengguna memilih keluar (while + switch)
 async function menuUtama(): Promise<void> {
@@ -30,8 +46,8 @@ async function menuUtama(): Promise<void> {
         await tambahPesanan();
         break;
      case '2':
-        await lihatSemuaPesanan();
-        break;
+      await menuLihat(); // buka submenu Read
+      break;
       case '3':
         belumTersedia('Ubah status pesanan');
         break;
