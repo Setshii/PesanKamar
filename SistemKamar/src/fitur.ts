@@ -154,3 +154,40 @@ export function cariPesananById(daftar: PesananHotel[], id: number): PesananHote
   }
   return hasil;
 }
+
+// Fitur READ: menampilkan seluruh pesanan (for...of) + detail berdasarkan ID (.find)
+export async function lihatSemuaPesanan(): Promise<void> {
+  console.log('\n--- Daftar Semua Pesanan ---');
+
+  if (daftarPesanan.length === 0) {
+    console.log('Belum ada data pesanan.');
+    return;
+  }
+
+  for (const p of daftarPesanan) {
+    console.log(
+      `ID ${p.id} | ${p.nama} | Kamar: ${p.jenisKamar} (${formatLamaMenginap(p.jumlahMalam)}) | Total: Rp${p.totalBayar} | Status: ${p.status}`
+    );
+  }
+  console.log(`Total pesanan tercatat: ${daftarPesanan.length}`);
+
+  const lihatDetail = await bacaYaTidak('\nLihat detail pesanan berdasarkan ID?');
+  if (lihatDetail) {
+    const idCari = await bacaAngka('Masukkan ID pesanan: ');
+    const detail = cariPesananById(daftarPesanan, idCari);
+    if (detail) {
+      cetakGaris(42, '-');
+      console.log(`Detail Pesanan ID : ${detail.id}`);
+      console.log(`Nama Pengunjung   : ${detail.nama}`);
+      console.log(`No HP             : ${detail.noHp}`);
+      console.log(`Umur              : ${detail.umur} tahun`);
+      console.log(`Jenis Kamar       : ${detail.jenisKamar}`);
+      console.log(`Lama Menginap     : ${formatLamaMenginap(detail.jumlahMalam)}`);
+      console.log(`Metode Pembayaran : ${detail.metodeBayar}`);
+      console.log(`Total Awal        : Rp${detail.totalAwal}`);
+      console.log(`Total Bayar       : Rp${detail.totalBayar}`);
+      console.log(`Status Pesanan    : ${detail.status}`);
+      cetakGaris(42, '-');
+    }
+  }
+}
