@@ -185,3 +185,36 @@ export function lihatSemuaPesanan(): void {
   console.log(`Total data : ${daftarPesanan.length} pesanan`);
   console.log(`Omzet (Lunas): ${formatRupiah(hitungOmzet(daftarPesanan))}`);
 }
+// Fitur READ (2): menampilkan detail lengkap satu pesanan berdasarkan ID
+export async function lihatDetailPesanan(): Promise<void> {
+  console.log('\n--- Detail Pesanan ---');
+
+  // Kasus tepi: data kosong
+  if (daftarPesanan.length === 0) {
+    console.log('Belum ada data pesanan.');
+    return;
+  }
+
+  const id = await bacaAngka('Masukkan ID pesanan : ');
+  const p = cariPesananById(daftarPesanan, id); // memakai array.find
+
+  // Jika ID tidak ada, pesan sudah dicetak oleh cariPesananById
+  if (p === undefined) {
+    return;
+  }
+
+  console.log('');
+  cetakGaris(40, '-');
+  console.log(`ID            : ${p.id}`);
+  console.log(`Nama          : ${p.nama}`);
+  console.log(`No HP         : ${p.noHp}`);
+  console.log(`Umur          : ${p.umur} tahun`);
+  console.log(`Punya KTP     : ${p.punyaKtp ? 'Ya' : 'Tidak'}`);
+  console.log(`Jenis kamar   : ${p.jenisKamar}`);
+  console.log(`Lama menginap : ${formatLamaMenginap(p.jumlahMalam)}`);
+  console.log(`Metode bayar  : ${p.metodeBayar}`);
+  console.log(`Status        : ${p.status}`);
+  console.log(`Total awal    : ${formatRupiah(p.totalAwal)}`);
+  console.log(`Total bayar   : ${formatRupiah(p.totalBayar)}`);
+  cetakGaris(40, '-');
+}
