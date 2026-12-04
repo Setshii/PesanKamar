@@ -1,3 +1,5 @@
+import * as fs from 'fs';
+import * as path from 'path';
 // Tipe untuk kode jenis kamar yang valid
 export type JenisKamar = 'standar' | 'deluxe' | 'vip';
 
@@ -63,4 +65,36 @@ export function hitungOmzet(daftar: PesananHotel[]): number {
     }
   });
   return omzet;
+}
+// Lokasi file penyimpanan data (di folder SistemKamar)
+const FILE_DATA = path.join(__dirname, '..', 'data-pesanan.json');
+
+// Menyimpan seluruh pesanan dan stok kamar ke file JSON
+export function simpanData(): void {
+  try {
+    const isi = JSON.stringify({ pesanan: daftarPesanan, stok: dataStok }, null, 2);
+    fs.writeFileSync(FILE_DATA, isi, 'utf-8'); // tulis ulang seluruh isi file
+  } catch (e) {
+    console.log('  [!] Data gagal disimpan ke file.');
+  }
+}
+
+// Memuat data dari file saat program mulai; jika belum ada file, pakai data awal (seed)
+export function muatData(): void {
+  if (!fs.existsSync(FILE_DATA)) {
+    return; // belum pernah disimpan, tetap pakai seed
+  }
+  try {
+    const mentah = fs.readFileSync(FILE_DATA, 'utf-8');
+    const data = JSON.parse(mentah) as { pesanan: PesananHotel[]; stok: DataKamar };
+    if (Array.isArray(data.pesanan)) {
+      daftarPesanan.length = 0;            // kosongkan array tanpa membuat array baru
+      daftarPesanan.push(...data.pesanan); // isi dengan data dari file
+    }
+    if (data.stok) {
+      Object.assign(dataStok, data.stok);  // perbarui stok kamar
+    }
+  } catch (e) {
+    console.log('  [!] File data rusak, memakai data awal.');
+  }
 }

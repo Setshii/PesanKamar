@@ -1,5 +1,6 @@
 import { tanya, tutupInput, cetakGaris, tambahPesanan, lihatSemuaPesanan, lihatDetailPesanan } from './fitur';
-
+import { muatData, simpanData } from './data';
+import { ubahStatusPesanan, hapusPesanan } from './transaksi';
 // Menampilkan daftar pilihan menu utama
 function tampilkanMenu(): void {
   console.log('');
@@ -45,14 +46,14 @@ async function menuUtama(): Promise<void> {
       case '1':
         await tambahPesanan();
         break;
-     case '2':
+      case '2':
       await menuLihat(); // buka submenu Read
       break;
       case '3':
-        belumTersedia('Ubah status pesanan');
+      await ubahStatusPesanan();
         break;
       case '4':
-        belumTersedia('Hapus pesanan');
+        await hapusPesanan();
         break;
       case '5':
         belumTersedia('Cari pesanan');
@@ -61,12 +62,14 @@ async function menuUtama(): Promise<void> {
         console.log('\nTerima kasih. Program selesai.');
         jalan = false; // hentikan perulangan menu
         break;
-      default:
+      default:     
         console.log('\nPilihan menu tidak valid, silakan coba lagi.');
     }
+    simpanData(); // simpan otomatis setelah setiap aksi menu
   }
   tutupInput(); // tutup pembacaan input
 }
 
-// Titik masuk program
+// Titik masuk program: muat data tersimpan dulu, lalu jalankan menu
+muatData();
 menuUtama();
