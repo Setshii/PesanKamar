@@ -1,5 +1,6 @@
-import { HARGA_KAMAR, BATAS_DISKON, PERSEN_DISKON, UMUR_MINIMAL, dataStok } from './data';
-import type { JenisKamar } from './data';
+import { HARGA_KAMAR, BATAS_DISKON, PERSEN_DISKON, UMUR_MINIMAL, dataStok, daftarPesanan } from './data';
+import type { JenisKamar, StatusPesanan } from './data';
+import { tanya, bacaAngka, bacaYaTidak, formatRupiah } from './fitur';
 
 // Mengecek kelayakan tamu: umur, KTP, dan stok kamar (nested if 3 tingkat)
 export function cekKelayakanTamu(
