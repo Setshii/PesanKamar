@@ -28,7 +28,7 @@ export function cetakGaris(panjang: number, karakter: string): void {
   console.log(garis);
 }
 // Membaca teks; mengulang sampai tidak kosong (validasi input kosong)
-async function bacaTeks(pertanyaan: string): Promise<string> {
+export async function bacaTeks(pertanyaan: string): Promise<string> {
   while (true) {
     const teks = (await tanya(pertanyaan)).trim();
     if (teks === '') {
@@ -40,7 +40,7 @@ async function bacaTeks(pertanyaan: string): Promise<string> {
 }
 
 // Membaca angka bulat >= 0; menolak kosong, NaN, negatif, dan desimal
-async function bacaAngka(pertanyaan: string): Promise<number> {
+export async function bacaAngka(pertanyaan: string): Promise<number> {
   while (true) {
     const teks = await bacaTeks(pertanyaan); // cek kosong dulu
     const angka = Number(teks);
@@ -57,7 +57,7 @@ async function bacaAngka(pertanyaan: string): Promise<number> {
 }
 
 // Membaca jawaban ya/tidak (y/n)
-async function bacaYaTidak(pertanyaan: string): Promise<boolean> {
+export async function bacaYaTidak(pertanyaan: string): Promise<boolean> {
   while (true) {
     const jawab = (await bacaTeks(pertanyaan + ' (y/n): ')).toLowerCase();
     if (jawab === 'y') return true;
@@ -156,7 +156,7 @@ export function cariPesananById(daftar: PesananHotel[], id: number): PesananHote
 }
 
 // Memformat angka menjadi teks rupiah, contoh: 1500000 -> Rp1.500.000
-function formatRupiah(nilai: number): string {
+export function formatRupiah(nilai: number): string {
   return 'Rp' + nilai.toLocaleString('id-ID'); // pemisah ribuan gaya Indonesia
 }
 
