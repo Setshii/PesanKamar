@@ -1,4 +1,5 @@
 import { tanya, tutupInput, cetakGaris, tambahPesanan, lihatSemuaPesanan, lihatDetailPesanan } from './fitur';
+import { ubahStatusPesanan, hapusPesanan } from './transaksi';
 
 // Menampilkan daftar pilihan menu utama
 function tampilkanMenu(): void {
@@ -45,14 +46,14 @@ async function menuUtama(): Promise<void> {
       case '1':
         await tambahPesanan();
         break;
-     case '2':
+      case '2':
       await menuLihat(); // buka submenu Read
       break;
       case '3':
-        belumTersedia('Ubah status pesanan');
+        await ubahStatusPesanan();
         break;
       case '4':
-        belumTersedia('Hapus pesanan');
+        await hapusPesanan();
         break;
       case '5':
         belumTersedia('Cari pesanan');
