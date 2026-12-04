@@ -1,6 +1,8 @@
 import { tanya, tutupInput, cetakGaris, tambahPesanan, lihatSemuaPesanan, lihatDetailPesanan } from './fitur';
 import { ubahStatusPesanan, hapusPesanan } from './transaksi';
+
 import { muatData, simpanData } from './data';
+
 
 // Menampilkan daftar pilihan menu utama
 function tampilkanMenu(): void {
@@ -51,6 +53,8 @@ async function menuUtama(): Promise<void> {
       case '2':
         await menuLihat(); // buka submenu Read
         break;
+      await menuLihat(); // buka submenu Read
+      break;
       case '3':
         await ubahStatusPesanan();
         break;
