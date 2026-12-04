@@ -53,8 +53,6 @@ async function menuUtama(): Promise<void> {
       case '2':
         await menuLihat(); // buka submenu Read
         break;
-      await menuLihat(); // buka submenu Read
-      break;
       case '3':
         await ubahStatusPesanan();
         break;
