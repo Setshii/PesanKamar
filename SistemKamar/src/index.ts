@@ -1,4 +1,4 @@
-import { tanya, tutupInput, cetakGaris, tambahPesanan, lihatSemuaPesanan, lihatDetailPesanan } from './fitur';
+import { tanya, tutupInput, cetakGaris, tambahPesanan, lihatSemuaPesanan, lihatDetailPesanan, cariPesanan } from './fitur';
 import { ubahStatusPesanan, hapusPesanan } from './transaksi';
 
 import { muatData, simpanData } from './data';
@@ -60,7 +60,7 @@ async function menuUtama(): Promise<void> {
         await hapusPesanan();
         break;
       case '5':
-        belumTersedia('Cari pesanan');
+        await cariPesanan();
         break;
       case '0':
         console.log('\nTerima kasih. Program selesai.');

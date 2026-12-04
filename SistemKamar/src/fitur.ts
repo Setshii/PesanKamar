@@ -218,3 +218,53 @@ export async function lihatDetailPesanan(): Promise<void> {
   console.log(`Total bayar   : ${formatRupiah(p.totalBayar)}`);
   cetakGaris(40, '-');
 }
+// Fitur SEARCH: mencari pesanan berdasarkan kata kunci nama + filter status menggunakan .filter()
+export async function cariPesanan(): Promise<void> {
+  console.log('\n--- Cari Pesanan ---');
+
+  // Kasus tepi: data kosong
+  if (daftarPesanan.length === 0) {
+    console.log('Belum ada data pesanan.');
+    return;
+  }
+
+  // Input kata kunci nama (boleh kosong untuk menampilkan semua nama)
+  const kataKunci = (await tanya('Kata kunci nama (Enter = semua): ')).trim().toLowerCase();
+
+  // Input filter status (boleh kosong; jika diisi wajib valid)
+  const daftarStatus = ['Menunggu', 'Lunas', 'Dibatalkan'] as const;
+  let teksStatus = (await tanya('Filter status (Menunggu/Lunas/Dibatalkan, Enter = semua): ')).trim().toLowerCase();
+  let filterStatus = daftarStatus.find((s) => s.toLowerCase() === teksStatus);
+
+  while (teksStatus !== '' && filterStatus === undefined) {
+    console.log('  [!] Status harus Menunggu, Lunas, atau Dibatalkan.');
+    teksStatus = (await tanya('Filter status (Menunggu/Lunas/Dibatalkan, Enter = semua): ')).trim().toLowerCase();
+    filterStatus = daftarStatus.find((s) => s.toLowerCase() === teksStatus);
+  }
+
+  // Saring data menggunakan array.filter()
+  const hasil = daftarPesanan.filter((p) => {
+    const cocokNama = kataKunci === '' || p.nama.toLowerCase().includes(kataKunci);
+    const cocokStatus = filterStatus === undefined || p.status === filterStatus;
+    return cocokNama && cocokStatus;
+  });
+
+  // Jika tidak ada data yang cocok
+  if (hasil.length === 0) {
+    console.log('\nTidak ada pesanan yang cocok dengan kriteria pencarian.');
+    return;
+  }
+
+  // Tampilkan tabel hasil pencarian
+  console.log('');
+  cetakGaris(74, '-');
+  console.log('ID | Nama               | Kamar    | Malam    | Total Bayar  | Status');
+  cetakGaris(74, '-');
+  for (const p of hasil) {
+    console.log(
+      `${String(p.id).padEnd(2)} | ${p.nama.padEnd(18)} | ${p.jenisKamar.padEnd(8)} | ${(p.jumlahMalam + ' mlm').padEnd(8)} | ${formatRupiah(p.totalBayar).padEnd(12)} | ${p.status}`
+    );
+  }
+  cetakGaris(74, '-');
+  console.log(`Ditemukan : ${hasil.length} pesanan`);
+}
