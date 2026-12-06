@@ -64,11 +64,24 @@
       "status": "Menunggu",
       "totalAwal": 1600000,
       "totalBayar": 1600000
+    },
+    {
+      "id": 6,
+      "nama": "Rudi",
+      "noHp": "087766554434",
+      "umur": 70,
+      "punyaKtp": true,
+      "jenisKamar": "vip",
+      "jumlahMalam": 2,
+      "metodeBayar": "E-Wallet / QRIS",
+      "status": "Menunggu",
+      "totalAwal": 3000000,
+      "totalBayar": 2550000
     }
   ],
   "stok": {
     "standar": 3,
     "deluxe": 2,
-    "vip": 1
+    "vip": 0
   }
 }
